@@ -3,7 +3,7 @@ import pandas as pd
 ## de forma muito mais rápida que o método original do pandas
 
 
-def read_sql(query, cnn, fetc = 50000, to_dev=False):
+def read_sql(query, cnn, fetc = 50000):
     datatypes = {"(<class 'cx_Oracle.NUMBER'>, (1,))":'float',
                  "(<cx_Oracle.DbType DB_TYPE_NUMBER>, (1,))":'float',
 		"(<class 'cx_Oracle.DATETIME'>, (1,))":'datetime64[ns]',
@@ -32,18 +32,11 @@ def read_sql(query, cnn, fetc = 50000, to_dev=False):
         res1 = [list(i) for i in res1]
         res1 = pd.DataFrame(res1, columns=[i[0] for i in cursor.description])
         res1 = res1.astype(dicttypes)
-        # exporta para dev
-        if to_dev:
-            bp.export_dev_bp(to_dev[0], res1, to_dev[1])
-            to_dev[1]='append'
-        else:
-            df.append(res1)
-            n+=len(res1)
-            print('linhas carregadas: '+str(n)+' '*10, end='\r')
+        df.append(res1)
+        n+=len(res1)
+        print('linhas carregadas: '+str(n)+' '*10, end='\r')
         if not len(res1):
             break
-    if not to_dev:
-        dfs=pd.concat(df).reset_index(drop=True)
-        return dfs
+    return pd.concat(df).reset_index(drop=True)
 
 

@@ -1,4 +1,6 @@
 
+import pandas as pd
+
 # le um arquivo txt ou csv em um dataframe
 
 def read_txt(arquivo, sep='\t'):
